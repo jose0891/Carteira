@@ -1,0 +1,79 @@
+html, body { height: 100%; margin: 0; }
+body { font-family: 'Outfit', sans-serif; box-sizing: border-box; }
+.mono { font-family: 'Space Mono', monospace; }
+
+.card-3d {
+    transform: perspective(800px) rotateY(-2deg) rotateX(1deg);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.card-3d:hover {
+    transform: perspective(800px) rotateY(0deg) rotateX(0deg) translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.chart-3d-container {
+    perspective: 900px;
+}
+.chart-3d {
+    transform: rotateX(15deg) rotateY(-5deg);
+    transform-style: preserve-3d;
+}
+
+.bar-3d {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.bar-3d .front {
+    position: absolute; bottom: 0; left: 0; width: 100%; border-radius: 4px 4px 0 0;
+}
+.bar-3d .side {
+    position: absolute; bottom: 0; width: 16px; border-radius: 0 4px 4px 0;
+    transform: rotateY(90deg) translateZ(0px);
+    transform-origin: left center;
+    filter: brightness(0.7);
+}
+.bar-3d .top-face {
+    position: absolute; left: 0; width: 100%; height: 16px;
+    transform: rotateX(90deg);
+    transform-origin: bottom center;
+    filter: brightness(1.2);
+    border-radius: 4px;
+}
+
+.pie-3d-slice {
+    transition: all 0.5s ease;
+}
+.pie-3d-slice:hover {
+    filter: brightness(1.2);
+    transform: scale(1.05);
+}
+
+.crypto-icon {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 12px; color: #fff;
+    flex-shrink: 0;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-in { animation: slideUp 0.5s ease forwards; }
+
+.toast-msg {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    padding: 12px 24px; border-radius: 12px; color: #fff; font-weight: 600;
+    z-index: 999; opacity: 0; transition: opacity 0.3s;
+}
+.toast-msg.show { opacity: 1; }
+
+.delete-btn {
+    opacity: 0; transition: opacity 0.2s;
+}
+.list-item:hover .delete-btn { opacity: 1; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 3px; }
